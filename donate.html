@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Donate usable clothes through Clothes Rescue and support clothing reuse in your community.">
+  <title>Donate Clothes | Clothes Rescue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">Clothes<span>Rescue</span></a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="find-clothes.html">Browse Clothes</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#about">About Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Join Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Heading -->
+    <section class="page-heading">
+      <div class="container">
+        <span class="eyebrow">Give your clothes a second life</span>
+        <h1>Donate Clothes</h1>
+        <p>
+          Have clothes you no longer need? Share their details below and
+          help make them available to someone who may need them.
+        </p>
+      </div>
+    </section>
+
+    <!-- Donation Form -->
+    <section class="form-section">
+      <div class="container">
+        <div class="form-card">
+          <h2>Donation Details</h2>
+          <p>
+            Please provide accurate information about the clothing
+            you would like to donate.
+          </p>
+
+          <form id="donationForm">
+            <div class="form-group">
+              <label for="title">Clothing Item Name *</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="e.g. Blue cotton shirt"
+                minlength="3"
+                maxlength="80"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="category">Clothing Category *</label>
+              <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Men">Men's Wear</option>
+                <option value="Women">Women's Wear</option>
+                <option value="Kids">Kids' Wear</option>
+                <option value="Winter">Winter Wear</option>
+                <option value="Traditional">Traditional Wear</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="size">Clothing Size *</label>
+              <select id="size" name="size" required>
+                <option value="">Select size</option>
+                <option value="XS">XS</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+                <option value="Free Size">Free Size</option>
+                <option value="Various Sizes">Various Sizes</option>
+                <option value="Not Applicable">Not Applicable</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="condition">Clothing Condition *</label>
+              <select id="condition" name="condition" required>
+                <option value="">Select condition</option>
+                <option value="New">New</option>
+                <option value="Like New">Like New</option>
+                <option value="Gently Used">Gently Used</option>
+              </select>
+              <small>
+                Only donate clean, usable clothing that is suitable for reuse.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantity *</label>
+              <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                min="1"
+                max="100"
+                value="1"
+                required>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description *</label>
+              <textarea
+                id="description"
+                name="description"
+                placeholder="Describe the clothes, colour, material, and any relevant details..."
+                minlength="10"
+                maxlength="500"
+                required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="location">General Location *</label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                placeholder="e.g. Vasai West, Maharashtra"
+                minlength="2"
+                maxlength="100"
+                required>
+              <small>
+                Enter a general area only. Do not include your full home address.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="photo">Clothing Photo (Optional)</label>
+              <input
+                type="file"
+                id="photo"
+                name="photo"
+                accept="image/jpeg,image/png,image/webp">
+              <small>
+                JPG, PNG, or WebP image. Maximum file size: 5 MB.
+              </small>
+              <div id="preview" style="margin-top: 12px;"></div>
+            </div>
+            <div class="notice">
+  <strong>Photo upload:</strong>
+  Your selected clothing photo will be uploaded and saved with your donation.
+  You can also submit a donation without a photo.
+</div>
+
+
+            <button type="submit" class="btn btn-primary form-submit">
+              Submit Donation
+            </button>
+
+            <div
+              id="status"
+              class="form-message"
+              role="status"
+              aria-live="polite"></div>
+
+            <div id="donationSummary" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donation Guidelines -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Donate responsibly</span>
+          <h2>Before You Donate</h2>
+          <p>
+            A few simple steps help ensure that donated clothes are useful
+            and comfortable for their next recipient.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-icon">🧺</div>
+            <h3>Wash the Clothes</h3>
+            <p>
+              Clean clothing before donating it and ensure that it is ready
+              to be worn.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon">✓</div>
+            <h3>Check the Condition</h3>
+            <p>
+              Donate wearable items without significant damage, stains,
+              or unpleasant odours.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon">📦</div>
+            <h3>Pack with Care</h3>
+            <p>
+              Fold and pack the clothes neatly so they can be handled
+              and distributed more easily.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo footer-logo">
+          Clothes<span>Rescue</span>
+        </a>
+        <p>
+          Giving clothes a second life through sharing, care, and community.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="donate.html">Donate Clothes</a>
+        <a href="find-clothes.html">Find Clothes</a>
+        <a href="register.html">Register</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Our Mission</h3>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#categories">Categories</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear"></span> Clothes Rescue. All rights reserved.</p>
+      <p>Share more. Waste less.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5000/api";
+    const donationForm = document.getElementById("donationForm");
+    const photoInput = document.getElementById("photo");
+    const preview = document.getElementById("preview");
+    const statusMessage = document.getElementById("status");
+    const donationSummary = document.getElementById("donationSummary");
+    const submitButton = donationForm.querySelector('button[type="submit"]');
+
+    let selectedPhotoUrl = null;
+
+    function getSession() {
+      const storage = localStorage.getItem("clothesRescueToken")
+        ? localStorage
+        : sessionStorage;
+      return {
+        storage,
+        token: storage.getItem("clothesRescueToken"),
+        user: storage.getItem("clothesRescueUser")
+      };
+    }
+
+    function showStatus(message, type) {
+      statusMessage.textContent = message;
+      statusMessage.className = "form-message" + (type ? " " + type : "");
+    }
+
+    function clearPhotoPreview() {
+      if (selectedPhotoUrl) {
+        URL.revokeObjectURL(selectedPhotoUrl);
+        selectedPhotoUrl = null;
+      }
+      preview.replaceChildren();
+    }
+
+    // Require a signed-in user before allowing a donation submission.
+    const session = getSession();
+    if (!session.token || !session.user) {
+      window.location.replace("login.html");
+    }
+
+    photoInput.addEventListener("change", function () {
+      clearPhotoPreview();
+      donationSummary.hidden = true;
+      const file = photoInput.files[0];
+      if (!file) {
+        showStatus("", "");
+        return;
+      }
+
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (!allowedTypes.includes(file.type)) {
+        photoInput.value = "";
+        showStatus("Please select a JPG, PNG, or WebP image.", "error");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        photoInput.value = "";
+        showStatus("The image must be smaller than 5 MB.", "error");
+        return;
+      }
+
+      selectedPhotoUrl = URL.createObjectURL(file);
+      const image = document.createElement("img");
+      image.src = selectedPhotoUrl;
+      image.alt = "Selected clothing photo preview (not uploaded)";
+      image.style.width = "100%";
+      image.style.maxWidth = "260px";
+      image.style.maxHeight = "260px";
+      image.style.objectFit = "cover";
+      image.style.borderRadius = "12px";
+      preview.appendChild(image);
+      showStatus("Photo selected. It will be uploaded when you submit your donation.", "success");
+    });
+
+    donationForm.addEventListener("input", function () {
+      donationSummary.hidden = true;
+    });
+    donationForm.addEventListener("change", function () {
+      donationSummary.hidden = true;
+    });
+
+    donationForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (!donationForm.reportValidity()) return;
+
+      const currentSession = getSession();
+      if (!currentSession.token || !currentSession.user) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      const donation = {
+        title: document.getElementById("title").value.trim(),
+        category: document.getElementById("category").value,
+        size: document.getElementById("size").value,
+        condition: document.getElementById("condition").value,
+        quantity: Number(document.getElementById("quantity").value),
+        description: document.getElementById("description").value.trim(),
+        location: document.getElementById("location").value.trim()
+      };
+
+      if (donation.title.length < 3 || donation.description.length < 10 || donation.location.length < 2) {
+        showStatus("Please check your entries and try again.", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Saving Donation...";
+      showStatus("Submitting your donation...", "");
+
+      try {
+        const formData = new FormData();
+
+Object.entries(donation).forEach(([key, value]) => {
+  formData.append(key, value);
+});
+
+const photoFile = photoInput.files[0];
+
+if (photoFile) {
+  formData.append("photo", photoFile);
+}
+
+const response = await fetch(`${API_BASE_URL}/donations`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${currentSession.token}`
+  },
+  body: formData
+});
+
+        const result = await response.json().catch(() => ({}));
+        if (response.status === 401) {
+          localStorage.removeItem("clothesRescueToken");
+          localStorage.removeItem("clothesRescueUser");
+          sessionStorage.removeItem("clothesRescueToken");
+          sessionStorage.removeItem("clothesRescueUser");
+          window.location.replace("login.html");
+          return;
+        }
+        if (!response.ok) {
+          throw new Error(result.message || "Could not save your donation.");
+        }
+
+        donationSummary.replaceChildren();
+        const heading = document.createElement("h3");
+        heading.textContent = "Donation Saved Successfully!";
+        heading.style.marginTop = "22px";
+        heading.style.color = "#285943";
+        donationSummary.appendChild(heading);
+
+        const details = [
+          ["Item", donation.title],
+          ["Category", donation.category],
+          ["Size", donation.size],
+          ["Condition", donation.condition],
+          ["Quantity", String(donation.quantity)],
+          ["Description", donation.description],
+          ["General location", donation.location],
+          ["Status", result.donation?.status || "Available"]
+        ];
+        details.forEach(function (detail) {
+          const paragraph = document.createElement("p");
+          paragraph.style.marginTop = "8px";
+          const label = document.createElement("strong");
+          label.textContent = detail[0] + ": ";
+          paragraph.appendChild(label);
+          paragraph.appendChild(document.createTextNode(detail[1]));
+          donationSummary.appendChild(paragraph);
+        });
+
+        const note = document.createElement("p");
+        note.className = "notice";
+        note.style.marginTop = "16px";
+        note.textContent =
+    "Your donation is saved. You can view it in My Activity, and other users can find it on the Find Clothes page.";
+        donationSummary.appendChild(note);
+        donationSummary.hidden = false;
+        showStatus(result.message || "Your donation has been saved successfully!", "success");
+        donationForm.reset();
+        clearPhotoPreview();
+        donationSummary.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "nearest"
+        });
+      } catch (error) {
+        showStatus(error.message || "Unable to connect to the server. Make sure the backend is running.", "error");
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Donation";
+      }
+    });
+
+    window.addEventListener("beforeunload", clearPhotoPreview);
+  </script>
+</body>
+</html>

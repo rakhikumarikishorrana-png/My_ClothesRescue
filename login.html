@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to your Clothes Rescue account.">
+    <title>Login | Clothes Rescue</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                Clothes<span>Rescue</span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="find-clothes.html">Find Clothes</a>
+                <a href="donate.html">Donate Clothes</a>
+                <a href="login.html" class="nav-btn active">Login</a>
+                <a href="register.html" class="nav-btn">Register</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <main>
+        <section class="form-section">
+            <div class="container">
+
+                <div class="page-heading">
+                    <p class="eyebrow">Welcome Back</p>
+                    <h1>Login to Clothes Rescue</h1>
+                    <p>
+                        Sign in to continue your journey of sharing clothes,
+                        helping others, and reducing clothing waste.
+                    </p>
+                </div>
+
+                <div class="form-card">
+
+                    <div class="form-intro">
+                        <h2>Welcome Back!</h2>
+                        <p>Enter your account details below.</p>
+                    </div>
+
+                    <form id="loginForm" novalidate>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                maxlength="254"
+                                required>
+
+                            <small
+                                class="field-error"
+                                id="emailError"></small>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                maxlength="128"
+                                required>
+
+                            <small
+                                class="field-error"
+                                id="passwordError"></small>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label" for="rememberMe">
+                                <input
+                                    type="checkbox"
+                                    id="rememberMe"
+                                    name="rememberMe">
+
+                                <span>Remember me on this device</span>
+                            </label>
+                        </div>
+
+                        <!-- Login Button -->
+                        <button
+                            type="submit"
+                            class="form-submit"
+                            id="loginButton">
+                            Login
+                        </button>
+
+                        <!-- Status Message -->
+                        <div
+                            id="loginMessage"
+                            class="form-message"
+                            role="status"
+                            aria-live="polite"
+                            hidden>
+                        </div>
+
+                        <!-- Register Link -->
+                        <p class="form-bottom-text">
+                            Don't have an account?
+                            <a href="register.html">Create an account</a>
+                        </p>
+
+                    </form>
+                </div>
+
+                <p class="registration-note">
+                    Sign in to access your Clothes Rescue account
+                    and manage your activities.
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <p>
+                &copy; <span id="currentYear"></span> Clothes Rescue.
+                Sharing clothes, spreading kindness.
+            </p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="find-clothes.html">Find Clothes</a>
+                <a href="donate.html">Donate</a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Shared JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Login Form Validation and Backend Connection -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const form = document.getElementById("loginForm");
+            const emailInput = document.getElementById("email");
+            const passwordInput = document.getElementById("password");
+            const emailError = document.getElementById("emailError");
+            const passwordError = document.getElementById("passwordError");
+            const message = document.getElementById("loginMessage");
+            const loginButton = document.getElementById("loginButton");
+            const rememberMe = document.getElementById("rememberMe");
+
+            // Update footer year
+            document.getElementById("currentYear").textContent =
+                new Date().getFullYear();
+
+            // Clear general status message
+            function clearMessage() {
+                message.textContent = "";
+                message.hidden = true;
+                message.classList.remove("success", "error");
+            }
+
+            // Clear individual field error
+            function clearError(input, errorElement) {
+                errorElement.textContent = "";
+                input.removeAttribute("aria-invalid");
+            }
+
+            // Display a status message
+            function showMessage(text, type) {
+                message.textContent = text;
+                message.classList.remove("success", "error");
+                message.classList.add(type);
+                message.hidden = false;
+            }
+
+            // Clear errors while typing
+            emailInput.addEventListener("input", function () {
+                clearError(emailInput, emailError);
+                clearMessage();
+            });
+
+            passwordInput.addEventListener("input", function () {
+                clearError(passwordInput, passwordError);
+                clearMessage();
+            });
+
+            // Validate and submit login form
+            form.addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                clearMessage();
+                clearError(emailInput, emailError);
+                clearError(passwordInput, passwordError);
+
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+
+                let valid = true;
+
+                // Correct email validation pattern
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!email) {
+                    emailError.textContent = "Please enter your email address.";
+                    emailInput.setAttribute("aria-invalid", "true");
+                    valid = false;
+                } else if (!emailPattern.test(email)) {
+                    emailError.textContent =
+                        "Please enter a valid email address.";
+                    emailInput.setAttribute("aria-invalid", "true");
+                    valid = false;
+                }
+
+                if (!password) {
+                    passwordError.textContent =
+                        "Please enter your password.";
+                    passwordInput.setAttribute("aria-invalid", "true");
+                    valid = false;
+                }
+
+                if (!valid) {
+                    const firstInvalid =
+                        form.querySelector('[aria-invalid="true"]');
+
+                    if (firstInvalid) {
+                        firstInvalid.focus();
+                    }
+
+                    return;
+                }
+
+                loginButton.disabled = true;
+                loginButton.textContent = "Logging in...";
+
+                try {
+
+                    // Correct backend API URL
+                    const response = await fetch(
+                        "http://localhost:5000/api/auth/login",
+                        {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                email: email,
+                                password: password
+                            })
+                        }
+                    );
+
+                    const result = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            result.message ||
+                            "Login failed. Please check your email and password."
+                        );
+                    }
+
+                    // Verify that the expected login response exists
+                    if (!result.token || !result.user) {
+                        throw new Error(
+                            "The server returned an invalid login response."
+                        );
+                    }
+
+                    // Save login session
+                    const storage = rememberMe.checked
+                        ? localStorage
+                        : sessionStorage;
+
+                    const otherStorage = rememberMe.checked
+                        ? sessionStorage
+                        : localStorage;
+
+                    storage.setItem(
+                        "clothesRescueToken",
+                        result.token
+                    );
+
+                    storage.setItem(
+                        "clothesRescueUser",
+                        JSON.stringify(result.user)
+                    );
+
+                    // Prevent conflicting sessions
+                    otherStorage.removeItem("clothesRescueToken");
+                    otherStorage.removeItem("clothesRescueUser");
+
+                    showMessage(
+                        "Login successful! Opening your dashboard...",
+                        "success"
+                    );
+
+                    window.location.href = "my-activity.html";
+
+                } catch (error) {
+
+                    if (error instanceof TypeError) {
+                        showMessage(
+                            "Cannot connect to the backend. Make sure your server is running on port 5000.",
+                            "error"
+                        );
+                    } else {
+                        showMessage(
+                            error.message ||
+                            "Something went wrong. Please try again.",
+                            "error"
+                        );
+                    }
+
+                } finally {
+
+                    loginButton.disabled = false;
+                    loginButton.textContent = "Login";
+
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

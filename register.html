@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create an account on Clothes Rescue to donate or find reusable clothing.">
+    <title>Create Account | Clothes Rescue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Clothes<span>Rescue</span></a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="find-clothes.html">Find Clothes</a>
+                <a href="donate.html">Donate Clothes</a>
+                <a href="login.html">Login</a>
+                <a href="register.html" class="nav-btn active">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Registration Section -->
+    <main>
+        <section class="form-section">
+            <div class="container">
+
+                <div class="page-heading">
+                    <p class="eyebrow">Join Our Community</p>
+                    <h1>Create Your Account</h1>
+                    <p>
+                        Join Clothes Rescue and help make a difference by
+                        sharing usable clothes with people who need them.
+                    </p>
+                </div>
+
+                <div class="form-card">
+
+                    <div class="form-intro">
+                        <h2>Register Now</h2>
+                        <p>Fill in your details to get started.</p>
+                    </div>
+
+                    <form id="registerForm" novalidate>
+
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                minlength="2"
+                                maxlength="80"
+                                required
+                            >
+                            <small class="field-error" id="fullNameError"></small>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                maxlength="254"
+                                required
+                            >
+                            <small class="field-error" id="emailError"></small>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="form-group">
+                            <label for="phone">Mobile Number *</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="Enter your 10-digit mobile number"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                maxlength="10"
+                                pattern="[6-9][0-9]{9}"
+                                required
+                            >
+                            <small class="field-error" id="phoneError"></small>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="form-group">
+                            <label for="location">City or Area *</label>
+                            <input
+                                type="text"
+                                id="location"
+                                name="location"
+                                placeholder="Enter your city or area"
+                                autocomplete="address-level2"
+                                maxlength="100"
+                                required
+                            >
+                            <small class="field-error" id="locationError"></small>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                            >
+                            <small class="form-help">
+                                Use at least 8 characters, including a letter and a number.
+                            </small>
+                            <small class="field-error" id="passwordError"></small>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password *</label>
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <small class="field-error" id="confirmPasswordError"></small>
+                        </div>
+
+                        <!-- Terms -->
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label" for="terms">
+                                <input
+                                    type="checkbox"
+                                    id="terms"
+                                    name="terms"
+                                    required
+                                >
+                                <span>
+                                    I agree to use Clothes Rescue responsibly and
+                                    provide accurate information.
+                                </span>
+                            </label>
+                            <small class="field-error" id="termsError"></small>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit" class="form-submit">
+                            Create Account
+                        </button>
+
+                        <div
+                            id="registerMessage"
+                            class="form-message"
+                            role="status"
+                            aria-live="polite"
+                            hidden>
+                        </div>
+
+                        <p class="form-bottom-text">
+                            Already have an account?
+                            <a href="login.html">Login here</a>
+                        </p>
+
+                    </form>
+                </div>
+
+                <p class="registration-note">
+                    This is the frontend demonstration. Your account will not
+                    be saved until a backend and database are connected.
+                </p>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>
+                &copy; <span id="currentYear"></span> Clothes Rescue.
+                Sharing clothes, spreading kindness.
+            </p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="find-clothes.html">Find Clothes</a>
+                <a href="donate.html">Donate</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Registration Form Validation -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("registerForm");
+            const message = document.getElementById("registerMessage");
+
+            const fields = [
+                "fullName",
+                "email",
+                "phone",
+                "location",
+                "password",
+                "confirmPassword"
+            ];
+
+            function showError(fieldId, text) {
+                const errorElement = document.getElementById(fieldId + "Error");
+                if (errorElement) {
+                    errorElement.textContent = text;
+                }
+
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    field.setAttribute("aria-invalid", text ? "true" : "false");
+                }
+            }
+
+            function clearErrors() {
+                fields.forEach(function (fieldId) {
+                    showError(fieldId, "");
+                });
+
+                document.getElementById("termsError").textContent = "";
+                document.getElementById("terms").removeAttribute("aria-invalid");
+
+                message.textContent = "";
+                message.hidden = true;
+                message.classList.remove("success", "error");
+            }
+
+            function validateForm() {
+                clearErrors();
+                let valid = true;
+
+                const fullName = document.getElementById("fullName").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const phone = document.getElementById("phone").value.trim();
+                const location = document.getElementById("location").value.trim();
+                const password = document.getElementById("password").value;
+                const confirmPassword = document.getElementById("confirmPassword").value;
+                const terms = document.getElementById("terms");
+
+                if (fullName.length < 2) {
+                    showError("fullName", "Please enter your full name.");
+                    valid = false;
+                }
+
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    showError("email", "Please enter a valid email address.");
+                    valid = false;
+                }
+
+                const phonePattern = /^[6-9]\d{9}$/;
+                if (!phonePattern.test(phone)) {
+                    showError("phone", "Enter a valid 10-digit Indian mobile number.");
+                    valid = false;
+                }
+
+                if (!location) {
+                    showError("location", "Please enter your city or area.");
+                    valid = false;
+                }
+
+                if (
+                    password.length < 8 ||
+                    !/[A-Za-z]/.test(password) ||
+                    !/[0-9]/.test(password)
+                ) {
+                    showError(
+                        "password",
+                        "Use at least 8 characters with at least one letter and one number."
+                    );
+                    valid = false;
+                }
+
+                if (confirmPassword !== password || !confirmPassword) {
+                    showError("confirmPassword", "The passwords do not match.");
+                    valid = false;
+                }
+
+                if (!terms.checked) {
+                    document.getElementById("termsError").textContent =
+                        "Please agree before continuing.";
+                    terms.setAttribute("aria-invalid", "true");
+                    valid = false;
+                }
+
+                if (!valid) {
+                    const firstInvalid = form.querySelector('[aria-invalid="true"]');
+                    if (firstInvalid) {
+                        firstInvalid.focus();
+                    }
+                }
+
+                return valid;
+            }
+
+            form.addEventListener("submit", async function (event) {
+                event.preventDefault();
+                if (!validateForm()) return;
+
+                const button = form.querySelector('button[type="submit"]');
+                button.disabled = true;
+                button.textContent = "Creating Account...";
+                message.hidden = true;
+                message.classList.remove("success", "error");
+
+                const payload = {
+                    fullName: document.getElementById("fullName").value.trim(),
+                    email: document.getElementById("email").value.trim(),
+                    phone: document.getElementById("phone").value.trim(),
+                    location: document.getElementById("location").value.trim(),
+                    password: document.getElementById("password").value
+                };
+
+                try {
+                    const response = await fetch("http://localhost:5000/api/auth/register", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    const result = await response.json();
+                    if (!response.ok) throw new Error(result.message || "Registration failed.");
+
+                    sessionStorage.setItem("clothesRescueToken", result.token);
+                    sessionStorage.setItem("clothesRescueUser", JSON.stringify(result.user));
+                    localStorage.removeItem("clothesRescueToken");
+                    localStorage.removeItem("clothesRescueUser");
+                    message.textContent = "Account created successfully! Opening My Activity...";
+                    message.hidden = false;
+                    message.classList.add("success");
+                    window.location.href = "my-activity.html";
+                } catch (error) {
+                    message.textContent = error.message || "Cannot connect to the server. Make sure the backend is running.";
+                    message.hidden = false;
+                    message.classList.add("error");
+                } finally {
+                    button.disabled = false;
+                    button.textContent = "Create Account";
+                }
+            });
+
+            fields.forEach(function (fieldId) {
+                const field = document.getElementById(fieldId);
+                field.addEventListener("input", function () {
+                    showError(fieldId, "");
+                });
+
+                field.addEventListener("change", function () {
+                    showError(fieldId, "");
+                });
+            });
+
+            document.getElementById("terms").addEventListener("change", function () {
+                document.getElementById("termsError").textContent = "";
+                this.removeAttribute("aria-invalid");
+            });
+        });
+    </script>
+
+</body>
+</html>

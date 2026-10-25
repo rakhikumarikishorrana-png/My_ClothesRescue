@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse clothing listings on Clothes Rescue and discover clothes available for community sharing.">
+  <title>Find Clothes | Clothes Rescue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">Clothes<span>Rescue</span></a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="find-clothes.html" class="active">Browse Clothes</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#about">About Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Login</a>
+        <a href="register.html" class="btn btn-primary">Join Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Heading -->
+    <section class="page-heading">
+      <div class="container">
+        <span class="eyebrow">Discover and share</span>
+        <h1>Find Clothes You Need</h1>
+        <p>
+          Explore clothing listings, use the filters to narrow your search,
+          and find items that may suit your needs.
+        </p>
+      </div>
+    </section>
+
+    <!-- Listings -->
+    <section class="section" style="padding-top: 25px;">
+      <div class="container">
+
+        
+
+        <!-- Search and Filters -->
+        <form class="filter-panel" id="searchForm">
+          <input
+            type="search"
+            id="search"
+            placeholder="Search clothing..."
+            aria-label="Search clothing by name or description">
+
+          <select id="category" aria-label="Filter by category">
+            <option value="">All categories</option>
+            <option value="Men">Men's Wear</option>
+            <option value="Women">Women's Wear</option>
+            <option value="Kids">Kids' Wear</option>
+            <option value="Winter">Winter Wear</option>
+            <option value="Traditional">Traditional Wear</option>
+          </select>
+
+          <select id="size" aria-label="Filter by size">
+            <option value="">All sizes</option>
+            <option value="XS">XS</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+            <option value="Free Size">Free Size</option>
+          </select>
+
+          <select id="condition" aria-label="Filter by condition">
+            <option value="">All conditions</option>
+            <option value="New">New</option>
+            <option value="Like New">Like New</option>
+            <option value="Gently Used">Gently Used</option>
+          </select>
+
+          <select id="sort" aria-label="Sort listings">
+            <option value="default">Default order</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+
+          <button class="btn btn-outline" type="reset" id="resetFilters">
+            Clear Filters
+          </button>
+        </form>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:20px; flex-wrap:wrap;">
+          <h2 style="color:#193d2d; font-size:1.35rem;">Available Listings</h2>
+          <p id="count" aria-live="polite" style="color:#68756b;">
+            Loading listings...
+          </p>
+        </div>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+
+        <div class="clothing-grid" id="clothingGrid"></div>
+
+        <div class="empty-state" id="empty" hidden>
+          <h3>No matching clothes found</h3>
+          <p>Try changing your search or filters.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Community Message -->
+    <section class="cta-section">
+      <div class="container cta-content">
+        <span class="eyebrow eyebrow-light">Have clothes to share?</span>
+        <h2>Someone Else May Find Them Useful.</h2>
+        <p>
+          List clean, wearable clothes and encourage responsible reuse.
+        </p>
+        <a href="donate.html" class="btn btn-light">Donate Clothes</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="logo footer-logo">
+          Clothes<span>Rescue</span>
+        </a>
+        <p>
+          Giving clothes a second life through sharing, care, and community.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="donate.html">Donate Clothes</a>
+        <a href="find-clothes.html">Find Clothes</a>
+        <a href="register.html">Register</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Our Mission</h3>
+        <a href="index.html#about">About Us</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#categories">Categories</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear"></span> Clothes Rescue. All rights reserved.</p>
+      <p>Share more. Waste less.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script>
+    const API_BASE_URL = "http://localhost:5000/api";
+
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("search");
+    const categoryFilter = document.getElementById("category");
+    const sizeFilter = document.getElementById("size");
+    const conditionFilter = document.getElementById("condition");
+    const sortFilter = document.getElementById("sort");
+    const clothingGrid = document.getElementById("clothingGrid");
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
+    const notice = document.getElementById("notice");
+
+    let clothingItems = [];
+
+    function showNotice(message) {
+      notice.hidden = false;
+      notice.textContent = message;
+    }
+
+    function createTextElement(tag, text, className) {
+      const element = document.createElement(tag);
+      element.textContent = text == null ? "" : String(text);
+      if (className) element.className = className;
+      return element;
+    }
+
+    function renderClothing(items) {
+      clothingGrid.replaceChildren();
+
+      items.forEach(function (item) {
+        const card = document.createElement("article");
+        card.className = "clothing-card";
+
+        const image = document.createElement("div");
+image.className = "clothing-card-image";
+image.style.cssText =
+  "height:220px;overflow:hidden;background:#e9f1e9;display:flex;align-items:center;justify-content:center;";
+
+if (item.imageUrl) {
+  const photo = document.createElement("img");
+
+  photo.src = item.imageUrl.startsWith("http")
+    ? item.imageUrl
+    : API_BASE_URL.replace(/\/api$/, "") + item.imageUrl;
+
+  photo.alt = item.title;
+  photo.loading = "lazy";
+  photo.style.cssText =
+    "width:100%;height:100%;object-fit:cover;display:block;";
+
+  photo.onerror = function () {
+    image.replaceChildren();
+    image.textContent = "👕";
+    image.style.fontSize = "3rem";
+  };
+
+  image.appendChild(photo);
+} else {
+  image.textContent = "👕";
+  image.style.fontSize = "3rem";
+}
+
+        const body = document.createElement("div");
+        body.className = "clothing-card-body";
+
+        body.appendChild(createTextElement("h3", item.title));
+        body.appendChild(createTextElement("p", "Category: " + item.category));
+        body.appendChild(createTextElement("p", "Size: " + item.size));
+        body.appendChild(createTextElement("p", "Condition: " + item.condition));
+        body.appendChild(createTextElement("p", "Quantity: " + item.quantity));
+        body.appendChild(createTextElement("p", "Location: " + item.location));
+        body.appendChild(createTextElement("p", item.description));
+
+        const requestButton = createTextElement("button", "Request Item", "btn btn-primary");
+        requestButton.type = "button";
+        requestButton.addEventListener("click", async function () {
+          const token = localStorage.getItem("clothesRescueToken") ||
+                        sessionStorage.getItem("clothesRescueToken");
+
+          if (!token) {
+            showNotice("Please log in before requesting clothing.");
+            window.setTimeout(function () {
+              window.location.href = "login.html";
+            }, 900);
+            return;
+          }
+
+          const storedUserText = localStorage.getItem("clothesRescueUser") ||
+                                 sessionStorage.getItem("clothesRescueUser");
+          let storedUser = null;
+          try {
+            storedUser = storedUserText ? JSON.parse(storedUserText) : null;
+          } catch (error) {
+            storedUser = null;
+          }
+
+          if (storedUser && storedUser.id && item.donorId &&
+              String(storedUser.id) === String(item.donorId)) {
+            showNotice("You cannot request your own donation.");
+            return;
+          }
+
+          const quantityText = window.prompt(
+            "How many units would you like to request? Available: " + item.quantity,
+            "1"
+          );
+          if (quantityText === null) return;
+
+          const requestedQuantity = Number(quantityText);
+          if (!Number.isInteger(requestedQuantity) ||
+              requestedQuantity < 1 ||
+              requestedQuantity > Number(item.quantity)) {
+            showNotice("Enter a whole number between 1 and " + item.quantity + ".");
+            return;
+          }
+
+          requestButton.disabled = true;
+          requestButton.textContent = "Submitting...";
+
+          try {
+            const response = await fetch(API_BASE_URL + "/requests", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+              },
+              body: JSON.stringify({
+                donationId: item.id,
+                quantity: requestedQuantity
+              })
+            });
+
+            const data = await response.json().catch(function () { return {}; });
+            if (!response.ok) {
+              if (response.status === 401) {
+                localStorage.removeItem("clothesRescueToken");
+                localStorage.removeItem("clothesRescueUser");
+                sessionStorage.removeItem("clothesRescueToken");
+                sessionStorage.removeItem("clothesRescueUser");
+                showNotice("Your login session has expired. Please log in again.");
+                window.setTimeout(function () {
+                  window.location.href = "login.html";
+                }, 900);
+                return;
+              }
+              throw new Error(data.message || "Unable to submit your clothing request.");
+            }
+
+            showNotice(data.message || "Your clothing request was submitted successfully.");
+            requestButton.textContent = "Request Submitted";
+            requestButton.disabled = true;
+          } catch (error) {
+            showNotice(error.message || "Could not submit the request. Please try again.");
+            requestButton.disabled = false;
+            requestButton.textContent = "Request Item";
+            console.error("Submit clothing request error:", error);
+          }
+        });
+
+        body.appendChild(requestButton);
+        card.appendChild(image);
+        card.appendChild(body);
+        clothingGrid.appendChild(card);
+      });
+
+      count.textContent = items.length + (items.length === 1 ? " listing found" : " listings found");
+      empty.hidden = items.length !== 0;
+    }
+
+    function filterClothing() {
+      const query = searchInput.value.trim().toLowerCase();
+      const category = categoryFilter.value;
+      const size = sizeFilter.value;
+      const condition = conditionFilter.value;
+      const sort = sortFilter.value;
+
+      let filtered = clothingItems.filter(function (item) {
+        const searchableText = [item.title, item.category, item.description, item.location]
+          .join(" ").toLowerCase();
+
+        return searchableText.includes(query) &&
+          (!category || item.category === category) &&
+          (!size || item.size === size) &&
+          (!condition || item.condition === condition);
+      });
+
+      if (sort === "name-asc") {
+        filtered.sort(function (a, b) { return a.title.localeCompare(b.title); });
+      } else if (sort === "name-desc") {
+        filtered.sort(function (a, b) { return b.title.localeCompare(a.title); });
+      }
+
+      renderClothing(filtered);
+    }
+
+    async function loadClothing() {
+      count.textContent = "Loading listings...";
+      empty.hidden = true;
+      try {
+        const response = await fetch(API_BASE_URL + "/donations");
+        const data = await response.json().catch(function () { return {}; });
+        if (!response.ok) {
+          throw new Error(data.message || "Unable to load clothing listings.");
+        }
+
+        clothingItems = (Array.isArray(data.donations) ? data.donations : []).map(function (item) {
+          return {
+            id: item._id || item.id,
+            donorId: item.donor && (item.donor._id || item.donor.id),
+            title: item.title || "Clothing item",
+            category: item.category || "Other",
+            size: item.size || "Not specified",
+            condition: item.condition || "Not specified",
+            quantity: item.quantity || 1,
+            location: item.location || "Not specified",
+            description: item.description || "No description provided.",
+          imageUrl: item.imageUrl || "",
+          };
+        });
+
+        filterClothing();
+        if (clothingItems.length === 0) {
+          showNotice("No clothing donations are available yet. Please check again later or donate clothes to get started.");
+        } else {
+          notice.hidden = true;
+        }
+      } catch (error) {
+        clothingItems = [];
+        renderClothing([]);
+        count.textContent = "Listings could not be loaded";
+        showNotice("Could not connect to the Clothes Rescue server. Make sure the backend is running at http://localhost:5000 and try refreshing the page.");
+        console.error("Load clothing listings error:", error);
+      }
+    }
+
+    searchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      filterClothing();
+    });
+
+    searchInput.addEventListener("input", filterClothing);
+    categoryFilter.addEventListener("change", filterClothing);
+    sizeFilter.addEventListener("change", filterClothing);
+    conditionFilter.addEventListener("change", filterClothing);
+    sortFilter.addEventListener("change", filterClothing);
+
+    searchForm.addEventListener("reset", function () {
+      setTimeout(function () {
+        notice.hidden = true;
+        filterClothing();
+      }, 0);
+    });
+
+    const requestedCategory = new URLSearchParams(window.location.search).get("category");
+    const allowedCategories = ["Men", "Women", "Kids", "Winter", "Traditional"];
+    if (requestedCategory && allowedCategories.includes(requestedCategory)) {
+      categoryFilter.value = requestedCategory;
+    }
+
+    const currentYear = document.getElementById("currentYear");
+    if (currentYear) currentYear.textContent = new Date().getFullYear();
+
+    loadClothing();
+  </script>
+</body>
+</html>

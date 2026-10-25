@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review your clothing donations and requests on Clothes Rescue.">
+    <title>My Activity | Clothes Rescue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Clothes<span>Rescue</span></a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+                ☰
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="index.html">Home</a>
+                <a href="find-clothes.html">Find Clothes</a>
+                <a href="donate.html">Donate Clothes</a>
+                <a href="my-activity.html" class="nav-btn active">My Activity</a>
+                <a href="login.html" id="logoutNavLink">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="activity-section">
+        <div class="container">
+
+            <section class="activity-welcome">
+                <p class="eyebrow">Your Contributions</p>
+                <h1>My Activity</h1>
+                <p>
+                    Keep track of your clothing donations and requests.
+                    Every act of sharing helps build a caring community.
+                </p>
+            </section>
+
+            <div class="activity-notice" id="activityNotice" role="status" hidden></div>
+
+            <!-- Activity Summary -->
+            <section class="activity-summary">
+                <article class="activity-stat">
+                    <span class="activity-stat-icon" aria-hidden="true">👕</span>
+                    <div>
+                        <p>Total Donations</p>
+                        <h2 id="totalDonations">0</h2>
+                    </div>
+                </article>
+
+                <article class="activity-stat">
+                    <span class="activity-stat-icon" aria-hidden="true">🛍️</span>
+                    <div>
+                        <p>Clothing Requests</p>
+                        <h2 id="totalRequests">0</h2>
+                    </div>
+                </article>
+
+                <article class="activity-stat">
+                    <span class="activity-stat-icon" aria-hidden="true">⏳</span>
+                    <div>
+                        <p>Pending Activities</p>
+                        <h2 id="pendingActivities">0</h2>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Tabs -->
+            <section class="activity-panel">
+
+                <div class="activity-heading">
+                    <div>
+                        <p class="eyebrow">Activity History</p>
+                        <h2>My Records</h2>
+                    </div>
+
+                    <a href="index.html" class="activity-back-link">
+    ← Back to Home
+</a>
+                </div>
+
+                <div class="activity-tabs" role="tablist" aria-label="Activity type">
+                    <button
+                        type="button"
+                        class="activity-tab active"
+                        id="donationsTab"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="donationsPanel">
+                        My Donations
+                    </button>
+
+                    <button
+                        type="button"
+                        class="activity-tab"
+                        id="requestsTab"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="requestsPanel">
+                        My Requests
+                    </button>
+                </div>
+
+                <!-- Donations Panel -->
+                <div
+                    class="activity-list"
+                    id="donationsPanel"
+                    role="tabpanel"
+                    aria-labelledby="donationsTab">
+
+                    <div id="donationsRecords"></div>
+
+                    <div class="activity-empty" id="donationsEmpty" hidden>
+                        <span aria-hidden="true">👚</span>
+                        <h3>No donations to display</h3>
+                        <p>Your donation records will appear here.</p>
+                        <a href="donate.html" class="activity-primary-link">
+                            Donate Clothes
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Requests Panel -->
+                <div
+                    class="activity-list"
+                    id="requestsPanel"
+                    role="tabpanel"
+                    aria-labelledby="requestsTab"
+                    hidden>
+
+                    <div id="requestsRecords"></div>
+
+                    <div class="activity-empty" id="requestsEmpty" hidden>
+                        <span aria-hidden="true">🛍️</span>
+                        <h3>No requests to display</h3>
+                        <p>Your clothing requests will appear here.</p>
+                        <a href="find-clothes.html" class="activity-primary-link">
+                            Find Clothes
+                        </a>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Donor request management; shown only to donor accounts. -->
+            <section class="activity-panel" id="incomingRequestsSection" hidden style="margin-top: 24px;">
+                <div class="activity-heading">
+                    <div>
+                        <p class="eyebrow">Manage Your Donations</p>
+                        <h2>Incoming Requests</h2>
+                        <p>Review requests for clothes you have shared.</p>
+                    </div>
+                </div>
+                <div id="incomingRequestsNotice" class="activity-notice" role="status" hidden></div>
+                <div id="incomingRequestsRecords" class="activity-list"></div>
+                <div id="incomingRequestsEmpty" class="activity-empty" hidden>
+                    <span aria-hidden="true">📬</span>
+                    <h3>No incoming requests yet</h3>
+                    <p>Requests for your donations will appear here.</p>
+                </div>
+            </section>
+
+            <!-- More Actions -->
+            <section class="activity-actions">
+                <div>
+                    <h2>Want to do more?</h2>
+                    <p>Explore clothing listings or share clothes with the community.</p>
+                </div>
+
+                <div class="activity-action-buttons">
+                    <a href="donate.html" class="activity-primary-link">
+                        Donate Clothes
+                    </a>
+
+                    <a href="find-clothes.html" class="activity-secondary-link">
+                        Find Clothes
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <p>
+                &copy; <span id="currentYear"></span> Clothes Rescue.
+                Sharing clothes, spreading kindness.
+            </p>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="find-clothes.html">Find Clothes</a>
+                <a href="donate.html">Donate</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Dynamic Activity: live data from the backend -->
+    <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+        const API_BASE_URL = "http://localhost:5000/api";
+        const notice = document.getElementById("activityNotice");
+        const donationsRecords = document.getElementById("donationsRecords");
+        const requestsRecords = document.getElementById("requestsRecords");
+        const donationsEmpty = document.getElementById("donationsEmpty");
+        const requestsEmpty = document.getElementById("requestsEmpty");
+        const donationsTab = document.getElementById("donationsTab");
+        const requestsTab = document.getElementById("requestsTab");
+        const donationsPanel = document.getElementById("donationsPanel");
+        const requestsPanel = document.getElementById("requestsPanel");
+
+        const currentYear = document.getElementById("currentYear");
+        if (currentYear) currentYear.textContent = new Date().getFullYear();
+
+        function showNotice(message) {
+            notice.textContent = message;
+            notice.hidden = false;
+        }
+
+        function getSession() {
+            const token = localStorage.getItem("clothesRescueToken") ||
+                          sessionStorage.getItem("clothesRescueToken");
+            const userText = localStorage.getItem("clothesRescueUser") ||
+                             sessionStorage.getItem("clothesRescueUser");
+            let user = null;
+            try { user = userText ? JSON.parse(userText) : null; } catch (error) {}
+            return { token, user };
+        }
+
+        function clearSessionAndLogin() {
+            localStorage.removeItem("clothesRescueToken");
+            localStorage.removeItem("clothesRescueUser");
+            sessionStorage.removeItem("clothesRescueToken");
+            sessionStorage.removeItem("clothesRescueUser");
+            window.location.replace("login.html");
+        }
+
+        function formatDate(value) {
+            if (!value) return "Date unavailable";
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return "Date unavailable";
+            return date.toLocaleDateString(undefined, {
+                day: "numeric", month: "short", year: "numeric"
+            });
+        }
+
+        function safeText(value, fallback) {
+            return value === undefined || value === null || value === ""
+                ? (fallback || "Not specified")
+                : String(value);
+        }
+
+        function statusClass(status) {
+            const normalized = String(status || "Pending").toLowerCase();
+            if (normalized === "completed" || normalized === "approved") return "status-completed";
+            return "status-pending";
+        }
+        function createRecord(icon, title, lines, status, date, deleteDonationId, imageUrl) {
+            const article = document.createElement("article");
+            article.className = "activity-record";
+
+            const iconBox = document.createElement("div");
+iconBox.className = "record-icon";
+
+iconBox.style.cssText =
+    "width:72px;height:72px;flex-shrink:0;overflow:hidden;" +
+    "border-radius:12px;background:#e9f1e9;" +
+    "display:flex;align-items:center;justify-content:center;";
+
+if (imageUrl) {
+    const photo = document.createElement("img");
+
+    photo.src = imageUrl.startsWith("http")
+        ? imageUrl
+        : API_BASE_URL.replace(/\/api$/, "") + imageUrl;
+
+    photo.alt = title || "Clothing donation photo";
+    photo.loading = "lazy";
+    photo.style.cssText =
+        "width:100%;height:100%;object-fit:cover;display:block;";
+
+    photo.onerror = function () {
+        iconBox.replaceChildren();
+        iconBox.textContent = icon;
+        iconBox.style.fontSize = "2rem";
+    };
+
+    iconBox.appendChild(photo);
+} else {
+    iconBox.textContent = icon;
+    iconBox.style.fontSize = "2rem";
+}
+
+            const details = document.createElement("div");
+            details.className = "record-details";
+
+            const heading = document.createElement("h3");
+            heading.textContent = safeText(title, "Clothing item");
+            details.appendChild(heading);
+
+            lines.forEach(function (line) {
+                const p = document.createElement("p");
+                p.textContent = line;
+                details.appendChild(p);
+            });
+
+            const dateLine = document.createElement("p");
+            dateLine.className = "record-date";
+            dateLine.textContent = "Submitted: " + formatDate(date);
+            details.appendChild(dateLine);
+
+            const badge = document.createElement("span");
+            badge.className = "status-badge " + statusClass(status);
+            badge.textContent = safeText(status, "Pending");
+
+            article.appendChild(iconBox);
+article.appendChild(details);
+article.appendChild(badge);
+
+if (deleteDonationId) {
+    const deleteButton = document.createElement("button");
+
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+    deleteButton.style.cssText =
+        "background:#b42318;color:white;border:0;border-radius:6px;" +
+        "padding:9px 14px;cursor:pointer;font:inherit;";
+
+    deleteButton.addEventListener("click", async function () {
+        const confirmed = window.confirm(
+            "Are you sure you want to delete this donation? This cannot be undone."
+        );
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+        deleteButton.textContent = "Deleting...";
+
+        try {
+            const token =
+                localStorage.getItem("clothesRescueToken") ||
+                sessionStorage.getItem("clothesRescueToken");
+
+            const response = await fetch(
+                API_BASE_URL + "/donations/" +
+                encodeURIComponent(deleteDonationId),
+                {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    }
+                }
+            );
+
+            const data = await response.json().catch(function () {
+                return {};
+            });
+
+            if (response.status === 401) {
+                clearSessionAndLogin();
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || "Could not delete donation.");
+            }
+
+            window.alert("Donation deleted successfully.");
+            window.location.reload();
+        } catch (error) {
+            showNotice(error.message || "Could not delete this donation.");
+            deleteButton.disabled = false;
+            deleteButton.textContent = "Delete";
+        }
+    });
+
+    article.appendChild(deleteButton);
+}
+
+return article;
+        }
+
+        function showPanel(selectedTab) {
+            const showDonations = selectedTab === "donations";
+            donationsPanel.hidden = !showDonations;
+            requestsPanel.hidden = showDonations;
+            donationsTab.classList.toggle("active", showDonations);
+            requestsTab.classList.toggle("active", !showDonations);
+            donationsTab.setAttribute("aria-selected", String(showDonations));
+            requestsTab.setAttribute("aria-selected", String(!showDonations));
+        }
+
+        donationsTab.addEventListener("click", function () { showPanel("donations"); });
+        requestsTab.addEventListener("click", function () { showPanel("requests"); });
+
+        const logoutLinks = [
+            document.getElementById("logoutNavLink")
+        ];
+        logoutLinks.forEach(function (link) {
+            if (link) {
+                link.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    clearSessionAndLogin();
+                });
+            }
+        });
+
+        const session = getSession();
+        if (!session.token) {
+            clearSessionAndLogin();
+            return;
+        }
+
+        try {
+            const headers = { "Authorization": "Bearer " + session.token };
+
+            const responses = await Promise.all([
+                fetch(API_BASE_URL + "/donations/mine", { headers }),
+                fetch(API_BASE_URL + "/requests/mine", { headers })
+            ]);
+
+            const payloads = await Promise.all(responses.map(async function (response) {
+                const data = await response.json().catch(function () { return {}; });
+                if (response.status === 401) {
+                    throw new Error("SESSION_EXPIRED");
+                }
+                if (!response.ok) {
+                    throw new Error(data.message || "Unable to load your activity.");
+                }
+                return data;
+            }));
+
+            const donations = Array.isArray(payloads[0].donations) ? payloads[0].donations : [];
+            const requests = Array.isArray(payloads[1].requests) ? payloads[1].requests : [];
+
+            donationsRecords.replaceChildren();
+            requestsRecords.replaceChildren();
+
+            donations.forEach(function (donation) {
+                donationsRecords.appendChild(createRecord(
+                    "👕",
+                    donation.title,
+                    [
+                        "Category: " + safeText(donation.category),
+                        "Size: " + safeText(donation.size),
+                        "Quantity: " + safeText(donation.quantity, "0") + " item(s)",
+                        "Condition: " + safeText(donation.condition),
+                        "Location: " + safeText(donation.location)
+                    ],
+                    donation.status || "Available",
+donation.createdAt,
+donation._id || donation.id,
+donation.imageUrl
+                ));
+            });
+
+            requests.forEach(function (request) {
+                const donation = request.donation || {};
+                requestsRecords.appendChild(createRecord(
+                    "🛍️",
+                    donation.title || request.title || "Clothing request",
+                    [
+                        "Category: " + safeText(donation.category),
+                        "Size: " + safeText(donation.size),
+                        "Quantity requested: " + safeText(request.quantity, "0") + " item(s)",
+                        "Location: " + safeText(donation.location)
+                    ],
+                    request.status || "Pending",
+request.createdAt,
+undefined,
+donation.imageUrl
+                ));
+            });
+
+            donationsEmpty.hidden = donations.length > 0;
+            requestsEmpty.hidden = requests.length > 0;
+
+            document.getElementById("totalDonations").textContent = donations.length;
+            document.getElementById("totalRequests").textContent = requests.length;
+            document.getElementById("pendingActivities").textContent =
+                donations.filter(function (item) {
+                    return String(item.status || "").toLowerCase() === "pending";
+                }).length +
+                requests.filter(function (item) {
+                    return String(item.status || "pending").toLowerCase() === "pending";
+                }).length;
+
+            await loadIncomingRequests(session.token);
+
+            async function loadIncomingRequests(token) {
+                const section = document.getElementById("incomingRequestsSection");
+                const records = document.getElementById("incomingRequestsRecords");
+                const empty = document.getElementById("incomingRequestsEmpty");
+                const incomingNotice = document.getElementById("incomingRequestsNotice");
+                section.hidden = false;
+
+                async function updateStatus(requestId, status, button) {
+                    button.disabled = true;
+                    button.textContent = "Updating…";
+                    try {
+                        const response = await fetch(API_BASE_URL + "/requests/" + encodeURIComponent(requestId) + "/status", {
+                            method: "PATCH",
+                            headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+                            body: JSON.stringify({ status })
+                        });
+                        const data = await response.json().catch(function () { return {}; });
+                        if (!response.ok) throw new Error(data.message || "Could not update this request.");
+                        await loadIncomingRequests(token);
+                    } catch (error) {
+                        incomingNotice.textContent = error.message;
+                        incomingNotice.hidden = false;
+                        button.disabled = false;
+                        button.textContent = status === "Approved" ? "Approve" : status === "Rejected" ? "Reject" : "Mark completed";
+                    }
+                }
+
+                try {
+                    const response = await fetch(API_BASE_URL + "/requests/incoming", {
+                        headers: { "Authorization": "Bearer " + token }
+                    });
+                    const data = await response.json().catch(function () { return {}; });
+                    if (!response.ok) throw new Error(data.message || "Could not load incoming requests.");
+                    const incoming = Array.isArray(data.requests) ? data.requests : [];
+                    records.replaceChildren();
+                    incoming.forEach(function (request) {
+                        const donation = request.donation || {};
+                        const requester = request.requester || {};
+                        const article = createRecord("📨", donation.title || "Clothing request", [
+                            "Requested by: " + safeText(requester.fullName, "Community member"),
+                            "Quantity: " + safeText(request.quantity, "0") + " item(s)",
+                            "Location: " + safeText(donation.location),
+                            "Requester location: " + safeText(requester.location)
+                        ], request.status, request.createdAt);
+                        const actions = document.createElement("div");
+                        actions.className = "activity-action-buttons";
+                        actions.style.marginTop = "12px";
+                        const choices = request.status === "Pending"
+                            ? [{ label: "Approve", status: "Approved" }, { label: "Reject", status: "Rejected" }]
+                            : request.status === "Approved"
+                                ? [{ label: "Mark completed", status: "Completed" }]
+                                : [];
+                        choices.forEach(function (choice) {
+                            const button = document.createElement("button");
+                            button.type = "button";
+                            button.className = choice.status === "Rejected" ? "activity-secondary-link" : "activity-primary-link";
+                            button.textContent = choice.label;
+                            button.addEventListener("click", function () { updateStatus(request._id, choice.status, button); });
+                            actions.appendChild(button);
+                        });
+                        article.appendChild(actions);
+                        records.appendChild(article);
+                    });
+                    empty.hidden = incoming.length > 0;
+                    incomingNotice.hidden = true;
+                } catch (error) {
+                    incomingNotice.textContent = error.message;
+                    incomingNotice.hidden = false;
+                }
+            }
+        } catch (error) {
+            console.error("Load My Activity error:", error);
+            if (error.message === "SESSION_EXPIRED") {
+                showNotice("Your login session has expired. Please log in again.");
+                setTimeout(clearSessionAndLogin, 900);
+                return;
+            }
+            showNotice(error.message || "Could not load your activity. Please refresh the page.");
+        }
+    });
+    </script>
+
+</body>
+</html>
